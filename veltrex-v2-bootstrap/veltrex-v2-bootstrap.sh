@@ -83,7 +83,8 @@ if [ -n "$OLD_CONTAINERS" ]; then
 fi
 
 # Runtime-only reset. Old data has already been backed up above.
-rm -rf -- "$ROOT/data" "$ROOT/mc-node"
+rm -rf -- "$ROOT/data" "$ROOT/mc-node" "$ROOT/node_modules"
+rm -f -- "$ROOT/package-lock.json"
 mkdir -p "$ROOT/data"
 find "$ROOT" -maxdepth 1 -type f \( \
   -name 'server.js.backup-*' -o -name 'server.js.before-*' -o \
